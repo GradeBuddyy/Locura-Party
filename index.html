@@ -631,6 +631,21 @@
   .footer-links{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
   .footer-links a{font-size:13px;color:var(--text-muted);transition:color .2s}
   .footer-links a:hover{color:var(--text)}
+  /* Rechtliches: Pflichtlinks (Impressum, AGB, Datenschutz). Bewusst als
+     eigene Zeile mit grossen Tippflaechen - muss auf jedem Geraet in hoechstens
+     zwei Klicks erreichbar und klar benannt sein. */
+  .footer-recht{display:flex;gap:10px 26px;justify-content:center;flex-wrap:wrap;
+    margin:22px auto 0;max-width:560px}
+  .footer-recht a{font-size:13.5px;font-weight:600;color:#c9c9e2;padding:11px 6px;
+    text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+  .footer-recht a:hover,.footer-recht a:focus-visible{color:#fff;border-bottom-color:var(--accent)}
+  /* Von der Einblend-Animation ausnehmen: die Zeile sitzt ganz unten, der
+     Beobachter loest dort nicht mehr aus - die Links blieben sonst unsichtbar.
+     Pflichtangaben duerfen von keiner Animation abhaengen. */
+  body.reveal-ready .footer-recht.reveal-on-scroll{opacity:1;transform:none;filter:none;transition:none}
+  /* Auf schmalen Schirmen steht der schwebende "Nach oben"-Knopf unten rechts
+     genau ueber der Zeile - darum unten Luft lassen. */
+  @media(max-width:768px){.footer-recht{padding-bottom:74px}}
   .footer-copy{font-size:14px;color:#aaaacc;margin-top:16px;padding-bottom:env(safe-area-inset-bottom, 8px);padding-bottom:8px;font-weight:500;display:block;visibility:visible;opacity:1}
   .footer-note{font-size:12px;color:var(--text-muted);margin:10px auto 0;max-width:540px;line-height:1.45;opacity:.9}
   .footer-stagedates{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:20px;font-size:13px;color:var(--text-muted)}
@@ -860,6 +875,85 @@ video::-internal-media-controls-overflow-button{
 .ev.on .ev-a{opacity:1;transform:none}
 .ev-card.ev-a{transform:translateY(40px) scale(.97)}
 .ev.on .ev-card.ev-a{transform:none}
+/* --- Silvester-Karte: Alleinstellung + Werbekennzeichnung --- */
+.sv-usp{display:flex;align-items:center;gap:9px;margin:2px 0 16px;padding:10px 14px;
+  border-radius:12px;font-size:14.5px;font-weight:700;line-height:1.35;color:#ffe9b0;
+  background:linear-gradient(100deg,rgba(255,196,60,.16),rgba(255,120,60,.08));
+  border:1px solid rgba(255,196,60,.4)}
+.sv-usp svg{flex:0 0 auto;color:#ffc43c}
+/* Werbekennzeichnung: muss auch ohne Scroll-Animation lesbar bleiben, deshalb
+   bewusst KEIN .ev-a - sonst haengt sie bei abgeschaltetem JS auf opacity:0. */
+.sv-ad{margin:16px 0 0;padding:11px 14px;border-radius:12px;
+  font-size:12.5px;line-height:1.5;color:#b8b8cc;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1)}
+.sv-ad b{display:block;margin-bottom:3px;font-size:11px;letter-spacing:.09em;
+  text-transform:uppercase;color:#8f8fa6}
+
+/* --- Silvester-Bereich: bewusst ANDERS als die LOCURA-Eventkarte ---
+   Die Karte am 22.01. ist rot/violett und rund (26px). Diese hier ist
+   gold/bernstein und kantig (10px), damit auf den ersten Blick klar ist,
+   dass es nicht dieselbe Veranstaltungsreihe ist. Alle Regeln haengen an
+   .ev--sv, die Karte am 22.01. bleibt davon unberuehrt. */
+/* Der warme Schein MUSS oben und unten bei 0 anfangen und enden. Setzt er an
+   der Sektionskante schon mit Farbe ein, entsteht dort eine sichtbare
+   waagerechte Kante gegen das Startbild. Deshalb beide Verlaeufe weich
+   ein- und ausblenden und den Lichtkern in die Mitte der Sektion legen. */
+.ev--sv{background:
+  radial-gradient(120% 56% at 50% 46%,rgba(255,170,40,.11),transparent 72%),
+  linear-gradient(180deg,
+    rgba(255,140,30,0) 0%,
+    rgba(255,140,30,.028) 16%,
+    rgba(255,140,30,.05) 42%,
+    rgba(255,140,30,.03) 76%,
+    rgba(255,140,30,0) 100%)}
+.ev--sv .ev-eyebrow{color:#ffc43c}
+.ev--sv .ev-head .ev-eyebrow::before{background:linear-gradient(90deg,transparent,#ffc43c)}
+.ev--sv .ev-head .ev-eyebrow::after{background:linear-gradient(90deg,#ffc43c,transparent)}
+.ev--sv .ev-card{border-radius:10px;background:#140f12;
+  border:1px solid rgba(255,196,60,.22);
+  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,196,60,.10),0 20px 60px rgba(255,150,40,.12)}
+.ev--sv .ev-media::after{background:linear-gradient(to bottom,transparent,#140f12)}
+.ev--sv .ev-rand{background:conic-gradient(from var(--evw),transparent 0 60%,
+  rgba(255,196,60,.9) 74%,rgba(255,120,40,.85) 86%,transparent 97%)}
+.ev--sv .ev-chip{border-radius:6px;background:rgba(255,196,60,.12);
+  border:1px solid rgba(255,196,60,.35);color:#ffd27a}
+.ev--sv .ev-count>div{border-radius:8px;
+  background:linear-gradient(170deg,rgba(255,196,60,.14),rgba(255,120,40,.05));
+  border:1px solid rgba(255,196,60,.2)}
+.ev--sv .ev-count-label{color:#b09a6e}
+.ev--sv .ev-count small{color:#c2ab80}
+.ev--sv .ev-fact{border-radius:8px;border-color:rgba(255,196,60,.12)}
+.ev--sv .ev-fact:hover{border-color:rgba(255,196,60,.4);
+  background:linear-gradient(160deg,rgba(255,196,60,.10),rgba(255,120,40,.04))}
+.ev--sv .ev-ico{border-radius:7px;color:#ffc43c;
+  background:linear-gradient(145deg,rgba(255,196,60,.18),rgba(255,120,40,.10));
+  border:1px solid rgba(255,196,60,.26)}
+.ev--sv .ev-fact dt{color:#9c8c6e}
+.ev--sv .ev-fact dd small{color:#b3a68c}
+.ev--sv .ev-actions{border-top-color:rgba(255,196,60,.14)}
+/* Ticketknopf: der LOCURA-Knopf ist rot mit weisser Schrift und pulsiert rot.
+   Hier gold mit dunkler Schrift - inklusive eigener Puls-Animation, sonst
+   bliebe der rote Schatten aus lpTPuls stehen. */
+.ev--sv .lp-ticket{border-radius:8px;color:#231703;
+  background:linear-gradient(100deg,#ffc43c 0%,#ff8a3c 100%);
+  box-shadow:0 10px 30px rgba(255,150,40,.38),inset 0 0 0 1px rgba(255,255,255,.3);
+  animation:svTPuls 3.4s ease-in-out infinite}
+@keyframes svTPuls{
+  0%,100%{box-shadow:0 10px 30px rgba(255,150,40,.38),inset 0 0 0 1px rgba(255,255,255,.3)}
+  50%    {box-shadow:0 13px 44px rgba(255,150,40,.6),inset 0 0 0 1px rgba(255,255,255,.42)}}
+.ev--sv .lp-ticket:hover{box-shadow:0 18px 50px rgba(255,150,40,.58),inset 0 0 0 1px rgba(255,255,255,.45)}
+.ev--sv .lp-t-icon{background:rgba(35,23,3,.17)}
+.ev--sv .sv-ad{border-radius:8px}
+/* Gleiches Gold fuer den Silvester-Knopf oben im Startbild: zwei rote
+   Ticketknoepfe uebereinander waeren sonst kaum zu unterscheiden. */
+.hero-ticket--sv{border-radius:8px;color:#231703;
+  background:linear-gradient(100deg,#ffc43c 0%,#ff8a3c 100%);
+  box-shadow:0 10px 30px rgba(255,150,40,.38),inset 0 0 0 1px rgba(255,255,255,.3);
+  animation:svTPuls 3.4s ease-in-out infinite}
+.hero-ticket--sv:hover{box-shadow:0 18px 50px rgba(255,150,40,.58),inset 0 0 0 1px rgba(255,255,255,.45)}
+.hero-ticket--sv .lp-t-icon{background:rgba(35,23,3,.17)}
+@media(prefers-reduced-motion:reduce){.hero-ticket--sv{animation:none}}
+@media(prefers-reduced-motion:reduce){.ev--sv .lp-ticket{animation:none}}
 .ev-hl li.ev-a{transform:translateX(-18px)}
 .ev.on .ev-hl li.ev-a{transform:none}
 .ev-ico{transition:transform .6s cubic-bezier(.2,.9,.3,1.5) calc(var(--i,0) * 70ms + 200ms)}
@@ -1112,6 +1206,25 @@ video::-internal-media-controls-overflow-button{
   <h1 class="hero-title" id="heroTitle">Willkommen bei<br><span id="heroTitleAccent">LOCURA PARTY</span></h1>
   <p class="hero-sub" id="heroSub">Die exklusivste Party-Reihe der Stadt. Unvergessliche N&auml;chte, extraordinary Vibes.</p>
   <div class="hero-btns">
+    <!-- Zuerst Silvester: die Party ist frueher dran. Beide Knoepfe tragen
+         bewusst das Datum im Untertitel - ohne das waere zweimal
+         "Tickets hier kaufen" nicht auseinanderzuhalten. -->
+    <a class="lp-ticket hero-ticket hero-ticket--sv"
+       href="https://locura-party.stgdts.com/events/die-grosse-p16-silvester-hausparty-svs-dresden-20261231-8OkDY"
+       target="_blank" rel="noopener">
+      <span class="lp-t-icon" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8z"/>
+          <path d="M13 6v2M13 11v2M13 16v2"/>
+        </svg>
+      </span>
+      <span class="lp-t-txt"><b>Tickets Silvester</b><small>31.12. &middot; P16-Hausparty im SvS</small></span>
+      <svg class="lp-t-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7"/>
+      </svg>
+    </a>
     <a class="lp-ticket hero-ticket"
        href="https://locura-party.stgdts.com/events/locura-welcome-2027-arteum-dresden-20270122-WRL0M"
        target="_blank" rel="noopener">
@@ -1122,14 +1235,14 @@ video::-internal-media-controls-overflow-button{
           <path d="M13 6v2M13 11v2M13 16v2"/>
         </svg>
       </span>
-      <span class="lp-t-txt"><b>Tickets hier kaufen</b><small>Jetzt im Vorverkauf sichern</small></span>
+      <span class="lp-t-txt"><b>Tickets Welcome 2027</b><small>22.01. &middot; Arteum Dresden</small></span>
       <svg class="lp-t-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
            stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M5 12h13M12 5l7 7-7 7"/>
       </svg>
     </a>
     <button class="btn-hero-zweit" type="button"
-      onclick="document.getElementById('next-event-2').scrollIntoView({behavior:'smooth'})">&#128205; Zum n&auml;chsten Event</button>
+      onclick="document.getElementById('silvester').scrollIntoView({behavior:'smooth'})">&#128205; Zum n&auml;chsten Event</button>
   </div>
 </section>
 
@@ -1175,6 +1288,100 @@ video::-internal-media-controls-overflow-button{
   pruefen();
 })();
 </script>
+
+<!-- SILVESTER-HAUSPARTY 31.12.2026 -------------------------------------
+     Steht bewusst VOR dem WELCOME-2027-Schriftzug: Schriftzug und die
+     Infokarte darunter gehoeren zusammen und duerfen nicht getrennt werden.
+     Nutzt die vorhandenen .ev-Klassen, damit beide Karten gleich aussehen. -->
+<section id="silvester" class="ev ev--sv">
+  <div class="ev-wrap">
+    <header class="ev-head">
+      <p class="ev-eyebrow ev-a" style="--i:0">Vorher feiern wir rein</p>
+      <h2 class="ev-h2 ev-a" style="--i:1">Die gro&szlig;e P16 Silvester-Hausparty</h2>
+    </header>
+    <article class="ev-card ev-a" style="--i:2">
+      <span class="ev-rand" aria-hidden="true"></span>
+      <div class="ev-media">
+        <video autoplay muted loop playsinline webkit-playsinline x5-playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate nofullscreen" preload="auto" tabindex="-1" aria-hidden="true"><source src="assets/silvester-banner.mp4" type="video/mp4"></video>
+      </div>
+      <div class="ev-body">
+        <span class="ev-chip ev-a" style="--i:4">Silvester 2026</span>
+        <h3 class="ev-title ev-a" style="--i:5">P16 Silvester-Hausparty</h3>
+        <p class="sv-usp ev-a" style="--i:5">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/></svg>
+          <span>Die einzige P16-Party an Silvester</span>
+        </p>
+        <div class="ev-a" style="--i:6" id="svCountWrap">
+          <p class="ev-count-label">Countdown bis zum Einlass</p>
+          <div class="ev-count" id="svCount" aria-live="off">
+            <div><b data-k="t"><span>&ndash;</span></b><small>Tage</small></div>
+            <div><b data-k="s"><span>&ndash;</span></b><small>Std</small></div>
+            <div><b data-k="m"><span>&ndash;</span></b><small>Min</small></div>
+            <div><b data-k="x"><span>&ndash;</span></b><small>Sek</small></div>
+          </div>
+        </div>
+        <dl class="ev-facts">
+          <div class="ev-a ev-fact" style="--i:7"><span class="ev-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><dt>Datum</dt><dd>31.12.2026<small>Donnerstag</small></dd></div></div>
+          <div class="ev-a ev-fact" style="--i:8"><span class="ev-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><dt>Uhrzeit</dt><dd>Ab 22 Uhr<small>Einlass 22 Uhr</small></dd></div></div>
+          <div class="ev-a ev-fact ev-fact--wide" style="--i:9"><span class="ev-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><dt>Location</dt><dd>Club SvS Dresden<small>Feldschl&ouml;&szlig;chenstra&szlig;e 3 &middot; 01069 Dresden</small></dd></div></div>
+          <div class="ev-a ev-fact ev-fact--wide" style="--i:10"><span class="ev-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><dt>Einlass</dt><dd>Ab 16 Jahren<small>Unter 18 nur mit Muttizettel</small></dd></div></div>
+        </dl>
+
+        <div class="ev-actions ev-a" style="--i:16">
+          <a id="ticketBtnSilvester" class="lp-ticket" href="https://locura-party.stgdts.com/events/die-grosse-p16-silvester-hausparty-svs-dresden-20261231-8OkDY" target="_blank" rel="noopener">
+            <span class="lp-t-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8z"/>
+                <path d="M13 6v2M13 11v2M13 16v2"/>
+              </svg>
+            </span>
+            <span class="lp-t-txt"><b>Tickets hier kaufen</b><small>Jetzt Platz sichern</small></span>
+            <svg class="lp-t-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h13M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+        <p class="sv-ad">
+          <b>Anzeige</b>
+          Dies ist <strong>keine LOCURA-Party</strong>. Wir machen hier nur auf die Veranstaltung aufmerksam.
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+<script>
+(function(){
+  var sec=document.getElementById('silvester');
+  if(sec){
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){sec.classList.add('on');io.disconnect();}});},{threshold:.08});
+      io.observe(sec);
+    } else sec.classList.add('on');
+  }
+  var box=document.getElementById('svCount'); if(!box)return;
+  // Zielzeit = Einlass der Silvesterparty (22 Uhr). Aendert sich die Einlasszeit,
+  // hier mit anpassen, sonst zaehlt der Countdown auf die falsche Minute.
+  var ziel=new Date('2026-12-31T22:00:00+01:00').getTime();
+  var felder={}; [].forEach.call(box.querySelectorAll('b'),function(b){felder[b.getAttribute('data-k')]=b;});
+  function setze(k,v){
+    var b=felder[k]; v=(v<10?'0':'')+v;
+    if(b.getAttribute('data-v')===v)return;
+    b.setAttribute('data-v',v);
+    b.innerHTML='<span class="neu">'+v+'</span>';
+  }
+  function tick(){
+    var d=Math.max(0,ziel-Date.now());
+    if(d<=0){var w=document.getElementById('svCountWrap'); if(w)w.style.display='none'; clearInterval(t); return;}
+    var x=Math.floor(d/1000);
+    setze('t',Math.floor(x/86400)); setze('s',Math.floor(x%86400/3600)); setze('m',Math.floor(x%3600/60)); setze('x',x%60);
+  }
+  var t=setInterval(tick,1000); tick();
+})();
+</script>
+
+<div class="li-divider" style="margin-bottom:22px"><s></s><b>&#9829;</b><s></s></div>
 
 <!-- TAGLINE -->
 <section id="tagline">
@@ -1373,6 +1580,14 @@ video::-internal-media-controls-overflow-button{
   <div class="footer-logo" id="footerLogo">LOCURA PARTY</div>
   <p class="footer-copy" id="footerCopy">© 2026 LOCURA PARTY – Alle Rechte vorbehalten</p>
   <p class="footer-note">Alle Ticketverkäufe sind verbindlich – Tickets können nach dem Kauf nicht zurückgegeben oder erstattet werden.</p>
+  <!-- Bewusst ein <div>, KEIN <nav>: die Seite stylt den nackten Selektor
+       nav{position:fixed;top:0} fuer die Kopfleiste - ein <nav> hier wuerde
+       an den oberen Bildschirmrand gepinnt und verschwinden. -->
+  <div class="footer-recht" role="navigation" aria-label="Rechtliches">
+    <a href="/rechtliches/impressum.pdf" target="_blank" rel="noopener">Impressum</a>
+    <a href="/rechtliches/agb.pdf" target="_blank" rel="noopener">AGB</a>
+    <a href="/rechtliches/datenschutz.pdf" target="_blank" rel="noopener">Datenschutz</a>
+  </div>
 </footer>
 
 <script>
@@ -1506,11 +1721,11 @@ document.addEventListener('DOMContentLoaded',()=>{
 (function(){
   // [data-scrub] ist das Scroll-gesteuerte Video: es wird frame-genau geseekt
   // und darf NICHT automatisch laufen – daher hier ueberall ausgenommen.
-  function playAll(){var v=document.querySelectorAll("video:not([data-scrub])");for(var i=0;i<v.length;i++){v[i].muted=true;var p=v[i].play();if(p&&p.catch)p.catch(function(){});}}
+  function playAll(){var v=document.querySelectorAll("video:not([data-scrub]):not([data-noauto])");for(var i=0;i<v.length;i++){v[i].muted=true;var p=v[i].play();if(p&&p.catch)p.catch(function(){});}}
   playAll();
   // Deko-Videos duerfen nicht stehenbleiben: manche In-App-Browser pausieren
   // von selbst und zeigen dann die nativen Steuerelemente.
-  [].forEach.call(document.querySelectorAll("video:not([data-scrub])"),function(v){
+  [].forEach.call(document.querySelectorAll("video:not([data-scrub]):not([data-noauto])"),function(v){
     v.setAttribute("controls","false"); v.removeAttribute("controls");
     v.addEventListener("pause",function(){
       if(document.hidden)return;
@@ -1690,6 +1905,259 @@ document.addEventListener('DOMContentLoaded',()=>{
   window.addEventListener('resize',resize,{passive:true});
   resize(); onScroll(); sp=p; draw(true);
   requestAnimationFrame(tick);
+})();
+</script>
+
+
+<!-- ============================================================
+     Helikopter-Flybys mit „WELCOME 2027" – identisch zur iOS-App.
+     Ab und zu fliegt ein Helikopter mit dem Schriftzug am Seil
+     durchs Bild, immer aus einer anderen (zufaelligen) Richtung.
+     Antippen laesst ihn in einem Silvester-Feuerwerk zerplatzen.
+     Hochkant-Geraete bekommen die Hochformat-Clips, breite
+     Bildschirme die Querformat-Fassungen.
+     ============================================================ -->
+<style>
+  #heliLayer{position:fixed;inset:0;z-index:150;pointer-events:none;overflow:hidden}
+  /* cover statt contain: das Video fuellt den Bildschirm immer komplett,
+     sonst taucht der Helikopter an der Videokante mitten im Bild auf,
+     statt hinter dem echten Bildschirmrand hervorzukommen. */
+  #heliLayer #heliVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    opacity:0;transition:opacity .16s linear}
+  #heliLayer #heliVid.on{opacity:1}
+  #heliLayer #heliBoom{position:absolute;inset:0;width:100%;height:100%}
+  @media(prefers-reduced-motion:reduce){#heliLayer{display:none}}
+</style>
+<div id="heliLayer" aria-hidden="true">
+  <video id="heliVid" muted playsinline preload="auto" data-noauto disablepictureinpicture></video>
+  <canvas id="heliBoom"></canvas>
+</div>
+<script>
+(function(){
+  var layer=document.getElementById('heliLayer');
+  if(!layer)return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    layer.parentNode.removeChild(layer); return;
+  }
+  var vid=document.getElementById('heliVid'),
+      cv=document.getElementById('heliBoom'),
+      ctx=cv.getContext('2d');
+
+  // Safari kann Alpha nur im HEVC-.mov (webm-Alpha wird dort schwarz),
+  // alle anderen Browser nehmen das VP9-webm.
+  var probe=document.createElement('video');
+  var EXT=probe.canPlayType('video/quicktime; codecs="hvc1"') ? '.mov' : '.webm';
+  // Die Clips behalten bei jeder Ueberarbeitung ihre Dateinamen. Ohne diese
+  // Kennung liefert der Browser-Cache die ALTE Fassung aus - dann passen
+  // Flugbahn, Dauer und Trefferflaeche nicht mehr zum Bild.
+  // Bei jedem Clip-Tausch hochzaehlen!
+  var HELIVER='?v=3';
+
+  // Aus den Clips gemessen: Flugbahnen (Mittelpunkt des Helikopters, 0…1 im
+  // Video), Groesse des Treffer-Rechtecks und der zeitliche Verlauf `s`
+  // (ein Wert je Frame, 30 fps) - der Helikopter faehrt sanft an und aus,
+  // darum eine gemessene Kurve statt einer geschaetzten Beschleunigung.
+  var SETS={
+    quer:{w:1280,h:720,bw:0.15,bh:0.20,list:[
+      {f:'heli_quer_links_rechts',x0:0.005,y0:0.512,x1:0.997,y1:0.518},
+      {f:'heli_quer_rechts_links',x0:0.997,y0:0.516,x1:0.005,y1:0.512},
+      {f:'heli_quer_lo_ru',       x0:0.005,y0:0.320,x1:0.998,y1:0.710},
+      {f:'heli_quer_lu_ro',       x0:0.005,y0:0.707,x1:0.997,y1:0.323},
+      {f:'heli_quer_ro_lu',       x0:0.997,y0:0.322,x1:0.005,y1:0.704},
+      {f:'heli_quer_ru_lo',       x0:0.998,y0:0.709,x1:0.005,y1:0.319}
+    ],s:[-0.0126,0,0.0126,0.0285,0.0551,0.0837,0.1107,0.1389,0.1662,0.1955,0.2228,0.2515,0.2782,0.3071,0.3346,0.363,0.3905,0.4188,0.4464,0.4754,0.5028,0.5305,0.5579,0.5865,0.6138,0.6421,0.6704,0.6978,0.7264,0.7541,0.7825,0.8096,0.838,0.8657,0.8942,0.9217,0.9505,0.9735,0.9873,1,1.0127,1.0254,1.038,1.0507,1.0634]},
+    hoch:{w:720,h:1280,bw:0.34,bh:0.20,list:[
+      {f:'heli_hoch_links_rechts',x0:0.010,y0:0.509,x1:0.992,y1:0.507},
+      {f:'heli_hoch_rechts_links',x0:0.992,y0:0.506,x1:0.010,y1:0.509},
+      {f:'heli_hoch_lo_ru',       x0:0.011,y0:0.262,x1:0.992,y1:0.752},
+      {f:'heli_hoch_lu_ro',       x0:0.010,y0:0.755,x1:0.992,y1:0.260},
+      {f:'heli_hoch_ro_lu',       x0:0.992,y0:0.261,x1:0.010,y1:0.755},
+      {f:'heli_hoch_ru_lo',       x0:0.991,y0:0.752,x1:0.011,y1:0.262}
+    ],s:[-0.0305,-0.0153,0,0.0153,0.0289,0.0435,0.0617,0.0781,0.0985,0.1269,0.1571,0.1867,0.2192,0.2485,0.279,0.3099,0.3419,0.3722,0.4019,0.4331,0.4647,0.4942,0.5266,0.5569,0.5875,0.6169,0.6486,0.678,0.7115,0.7418,0.7724,0.8031,0.8341,0.8641,0.896,0.9181,0.934,0.9484,0.9604,0.9745,0.9888,1,1.0112,1.0223,1.0335,1.0446,1.0558,1.067]}
+  };
+  // Das Format waehlen, das dem Fenster am naechsten kommt - so bleibt der
+  // Beschnitt durch "cover" so klein wie moeglich.
+  function aktSet(){
+    var a=(window.innerWidth||1)/(window.innerHeight||1);
+    return a>=1 ? SETS.quer : SETS.hoch;
+  }
+
+  var flug=null, letzte='', beenden=null;
+  function zufall(a,b){return a+Math.random()*(b-a);}
+
+  function fliegen(){
+    return new Promise(function(done){
+      var cfg=aktSet();
+      var pool=cfg.list.filter(function(b){return b.f!==letzte;});
+      var b=pool[Math.floor(Math.random()*pool.length)];
+      letzte=b.f;
+      flug={cfg:cfg,b:b};
+      var zuEnde=false;
+      function fertig(){
+        if(zuEnde)return; zuEnde=true;
+        flug=null; beenden=null;
+        vid.classList.remove('on');
+        vid.onended=vid.onerror=null;
+        try{vid.pause();vid.removeAttribute('src');vid.load();}catch(e){}
+        done();
+      }
+      beenden=fertig;
+      vid.onended=fertig;
+      vid.onerror=fertig;
+      vid.src='assets/heli/'+b.f+EXT+HELIVER;
+      vid.currentTime=0;
+      var p=vid.play();
+      if(p&&p.catch)p.catch(function(){fertig();});
+      vid.classList.add('on');
+      // Sicherheitsnetz, falls „ended" nie kommt.
+      setTimeout(fertig,10000);
+    });
+  }
+
+  function warten(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  (async function schleife(){
+    await warten(zufall(7000,16000));
+    for(;;){ await fliegen(); await warten(zufall(25000,60000)); }
+  })();
+
+  /* ---------- Trefferfeld: wandert mit dem Helikopter ---------- */
+  function trefferFeld(){
+    if(!flug)return null;
+    var cfg=flug.cfg, b=flug.b;
+    // Position direkt aus dem laufenden Frame (30 fps) ueber die gemessene
+    // Kurve - damit sitzt das Trefferfeld genau auf dem Helikopter.
+    var fr=Math.min(cfg.s.length-1,Math.max(0,vid.currentTime*30));
+    var i=Math.floor(fr), nx=Math.min(i+1,cfg.s.length-1);
+    var e=cfg.s[i]+(cfg.s[nx]-cfg.s[i])*(fr-i);
+    var W=layer.clientWidth, H=layer.clientHeight;
+    var sc=Math.max(W/cfg.w,H/cfg.h), vw=cfg.w*sc, vh=cfg.h*sc;   // cover
+    var cx=(W-vw)/2+(b.x0+(b.x1-b.x0)*e)*vw;
+    var cy=(H-vh)/2+(b.y0+(b.y1-b.y0)*e)*vh;
+    var bw=vw*cfg.bw, bh=vh*cfg.bh;
+    return {cx:cx,cy:cy,x:cx-bw/2,y:cy-bh/2,w:bw,h:bh};
+  }
+
+  window.addEventListener('pointerdown',function(ev){
+    var r=trefferFeld(); if(!r)return;
+    var x=ev.clientX, y=ev.clientY;
+    if(x<r.x||x>r.x+r.w||y<r.y||y>r.y+r.h)return;
+    ev.preventDefault(); ev.stopPropagation();
+    abschiessen(r.cx,r.cy);
+  },true);
+
+  function abschiessen(cx,cy){
+    if(!flug)return;
+    vid.classList.remove('on');
+    knall(cx,cy);
+    if(navigator.vibrate){try{navigator.vibrate(28);}catch(e){}}
+    if(beenden)beenden();
+  }
+  window.__heli=function(){var r=trefferFeld();return {flug:flug?flug.b.f:null,ext:EXT,t:vid.currentTime,feld:r};};
+  window.__heliBoom=function(){var r=trefferFeld();knall(r?r.cx:innerWidth/2,r?r.cy:innerHeight/2);};
+  window.__heliJetzt=function(){return fliegen();};
+
+  /* ---------- Silvester-Feuerwerk (Port von LocuraNeujahrsKnall) ---------- */
+  var GOLD=[255,214,107], HELL=[255,245,219],
+      NEON=[[240,41,61],[250,77,158],[66,209,219],[158,102,245],[255,161,51]];
+  var knalle=[], laeuft=false, dpr=1;
+
+  function groesse(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    cv.width=Math.round(layer.clientWidth*dpr);
+    cv.height=Math.round(layer.clientHeight*dpr);
+  }
+  groesse();
+  window.addEventListener('resize',groesse,{passive:true});
+
+  function knall(cx,cy){
+    var R=Math.min(window.innerWidth,window.innerHeight)*0.55;
+    var ps=[], i, n;
+    function fun(x,y,ang,dist,col,gr,verz,tempo){
+      ps.push({x:x,y:y,a:ang,d:dist,c:col,g:gr,v:verz,sp:tempo});
+    }
+    // Hauptkranz: goldene Funken
+    for(i=0;i<76;i++)
+      fun(cx,cy,i/76*Math.PI*2+Math.random()*0.09,R*(0.55+Math.random()*0.55),GOLD,1.8+Math.random()*1.5,0,1);
+    // langsamer heller Kern
+    for(i=0;i<30;i++)
+      fun(cx,cy,Math.random()*Math.PI*2,R*(0.15+Math.random()*0.26),HELL,1.4+Math.random()*1.2,0,0.7);
+    // fuenf versetzte Neon-Nachschlaege
+    for(n=0;n<5;n++){
+      var off=55+Math.random()*85, oa=Math.random()*Math.PI*2;
+      var ox=cx+Math.cos(oa)*off, oy=cy+Math.sin(oa)*off;
+      var col=NEON[n%NEON.length];
+      for(i=0;i<26;i++)
+        fun(ox,oy,i/26*Math.PI*2+Math.random()*0.22,R*(0.22+Math.random()*0.30),col,1.5+Math.random()*1.2,0.18+n*0.13,1);
+    }
+    // Glitzer
+    var gl=[];
+    for(i=0;i<46;i++)
+      gl.push({x:cx+(Math.random()*2-1)*190,y:cy+(Math.random()*2-1)*190,
+               ph:Math.random()*Math.PI*2,g:0.8+Math.random()*1.3,
+               c:Math.random()<0.55?GOLD:NEON[Math.floor(Math.random()*NEON.length)]});
+    knalle.push({cx:cx,cy:cy,t0:performance.now(),ps:ps,gl:gl});
+    if(!laeuft){laeuft=true;requestAnimationFrame(malen);}
+  }
+
+  function punkt(x,y,r,col,al){
+    if(al<=0.01||r<=0)return;
+    ctx.fillStyle='rgba('+col[0]+','+col[1]+','+col[2]+','+Math.min(al,1).toFixed(3)+')';
+    ctx.beginPath(); ctx.arc(x*dpr,y*dpr,r*dpr,0,Math.PI*2); ctx.fill();
+  }
+
+  var DAUER=2.2;
+  function malen(now){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.globalCompositeOperation='lighter';
+    var H=layer.clientHeight, lebt=false, k, i;
+    for(k=knalle.length-1;k>=0;k--){
+      var b=knalle[k], t=(now-b.t0)/1000;
+      if(t>DAUER+0.9){knalle.splice(k,1);continue;}
+      lebt=true;
+      // kurzer greller Blitz
+      if(t<0.22){
+        var fa=(0.22-t)/0.22;
+        punkt(b.cx,b.cy,16*fa+4,HELL,fa*0.95);
+        punkt(b.cx,b.cy,46*fa+8,GOLD,fa*0.35);
+      }
+      // Druckwelle
+      if(t<0.55){
+        var rp=t/0.55;
+        ctx.strokeStyle='rgba(255,236,186,'+(0.5*(1-rp)).toFixed(3)+')';
+        ctx.lineWidth=(3*(1-rp)+0.6)*dpr;
+        ctx.beginPath();
+        ctx.arc(b.cx*dpr,b.cy*dpr,(18+rp*Math.min(window.innerWidth,window.innerHeight)*0.42)*dpr,0,Math.PI*2);
+        ctx.stroke();
+      }
+      for(i=0;i<b.ps.length;i++){
+        var f=b.ps[i], lt=t-f.v;
+        if(lt<0)continue;
+        var p=lt/(1.65/f.sp);
+        if(p>=1)continue;
+        var aus=1-Math.pow(1-p,2);
+        var al=Math.pow(1-p,1.6);
+        if(p>0.4)al*=0.65+0.35*Math.sin(lt*22+i);   // Funkeln
+        var fall=p*p*H*0.10;
+        var co=Math.cos(f.a), si=Math.sin(f.a);
+        for(var s=0;s<4;s++){                        // kurzer Schweif
+          var ps2=Math.max(0,aus-s*0.035);
+          var x=f.x+co*f.d*ps2, y=f.y+si*f.d*ps2+fall*(ps2/Math.max(aus,0.001));
+          var fa2=al*(1-s/4);
+          punkt(x,y,(f.g*0.9*al+0.4)*(1-s*0.14),f.c,fa2*(s?0.5:1));
+          if(!s)punkt(x,y,f.g*2.6*al+1.0,f.c,al*0.28);
+        }
+      }
+      for(i=0;i<b.gl.length;i++){
+        var g=b.gl[i], gp=t/DAUER;
+        if(gp>=1)continue;
+        var ga=Math.pow(1-gp,1.3)*(0.45+0.55*Math.sin(t*16+g.ph));
+        punkt(g.x,g.y+gp*gp*H*0.06,g.g*ga+0.3,g.c,ga*0.9);
+      }
+    }
+    ctx.globalCompositeOperation='source-over';
+    if(lebt)requestAnimationFrame(malen);
+    else{laeuft=false;ctx.clearRect(0,0,cv.width,cv.height);}
+  }
 })();
 </script>
 
